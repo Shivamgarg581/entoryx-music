@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Music Artist Catalogue — 3,060,320 Artists | ENTORYX</title><meta name="description" content="Search 3,060,320 music artists in the ENTORYX catalogue (MusicBrainz CC0 core). Sparse records are searchable catalogue entries; eligible artists have full profiles."><link rel="canonical" href="https://music.entoryx.bond/catalogue/"><link rel="stylesheet" href="/assets/style.css"></head>
+<body><main style="max-width:900px;margin:0 auto;padding:24px 18px 60px"><p><a href="https://entoryx.bond/">ENTORYX</a> · <a href="/">Music</a></p><h1>Music artist catalogue</h1><p>3,060,320 artists searchable by name. Type at least 3 letters.</p>
+<input id="q" type="search" placeholder="Artist name" style="width:100%;padding:14px;font-size:18px" aria-label="Artist name"><div id="out"></div>
+<script>
+const norm=s=>s.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+let timer;document.getElementById('q').addEventListener('input',e=>{clearTimeout(timer);timer=setTimeout(async()=>{
+ const q=e.target.value.trim(),k=norm(q).slice(0,3).padEnd(3,'_'),out=document.getElementById('out');
+ if(norm(q).length<3){out.innerHTML='';return}
+ out.textContent='Searching…';
+ try{const rows=await(await fetch('/catalogue/shards/'+k+'.json')).json();
+ const hits=rows.filter(r=>norm(r[0]).includes(norm(q))).slice(0,100);
+ out.innerHTML=hits.length?'<ul>'+hits.map(r=>'<li>'+(r[4]?'<a href="/music-artist/'+r[4]+'/">'+r[0]+'</a>':r[0])+(r[2]?' — '+r[2]:'')+(r[3]?' · '+r[3]:'')+' · <a href="https://musicbrainz.org/artist/'+r[1]+'">identity</a></li>').join('')+'</ul>':'<p>No matches in this catalogue shard.</p>';
+ }catch(err){out.textContent='No catalogue shard for that prefix.'}
+},250)});
+</script><p class="note">Source: MusicBrainz CC0 core (mbdump). Catalogue entries are factual identity records, not popularity rankings.</p></main></body></html>
