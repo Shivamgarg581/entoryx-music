@@ -15,3 +15,4 @@ Sitemap: https://music.entoryx.bond/sitemap-mb7.xml
 Sitemap: https://music.entoryx.bond/sitemap-mb8.xml
 Sitemap: https://music.entoryx.bond/sitemap-mb9.xml
 Sitemap: https://music.entoryx.bond/sitemap-mb10.xml
+Sitemap: https://music.entoryx.bond/sitemap-mb11.xml
