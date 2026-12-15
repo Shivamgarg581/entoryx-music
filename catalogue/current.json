@@ -1,0 +1,10 @@
+{
+ "total": 3060320,
+ "recordings_total": 246955,
+ "base": "https://search.entoryx.bond/data/music-catalogue/",
+ "manifest": "https://search.entoryx.bond/data/music-catalogue/manifest.json",
+ "artist_shards": "https://search.entoryx.bond/data/music-catalogue/shards/{prefix3}.json",
+ "recording_shards": "https://search.entoryx.bond/data/music-catalogue/recordings/shards/{prefix3}.json",
+ "rollback_base": "https://music.entoryx.bond/catalogue/",
+ "note": "Phase3 round7: catalogue shards moved to search host; catalogue pages stay on music.entoryx.bond. Rollback = restore shards+manifest from entoryx-search data/music-catalogue and revert loader fetches."
+}

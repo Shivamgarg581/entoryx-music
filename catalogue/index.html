@@ -7,7 +7,7 @@ let timer;document.getElementById('q').addEventListener('input',e=>{clearTimeout
  const q=e.target.value.trim(),k=norm(q).slice(0,3).padEnd(3,'_'),out=document.getElementById('out');
  if(norm(q).length<3){out.innerHTML='';return}
  out.textContent='Searching…';
- try{const rows=await(await fetch('/catalogue/shards/'+k+'.json')).json();
+ try{const rows=await(await fetch('https://search.entoryx.bond/data/music-catalogue/shards/'+k+'.json')).json();
  const hits=rows.filter(r=>norm(r[0]).includes(norm(q))).slice(0,100);
  out.innerHTML=hits.length?'<ul>'+hits.map(r=>'<li>'+(r[4]?'<a href="/music-artist/'+r[4]+'/">'+r[0]+'</a>':r[0])+(r[2]?' — '+r[2]:'')+(r[3]?' · '+r[3]:'')+' · <a href="https://musicbrainz.org/artist/'+r[1]+'">identity</a></li>').join('')+'</ul>':'<p>No matches in this catalogue shard.</p>';
  }catch(err){out.textContent='No catalogue shard for that prefix.'}
